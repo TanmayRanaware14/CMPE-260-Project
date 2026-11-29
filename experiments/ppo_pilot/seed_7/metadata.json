@@ -1,0 +1,22 @@
+{
+  "seed": 7,
+  "requested_timesteps": 5000,
+  "actual_timesteps": 5120,
+  "training_seconds": 35.474589167,
+  "best_validation_reduction_pct": 35.67553405884724,
+  "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
+  "reward_definition": "IrInstructionCountOz",
+  "observation": "log1p(Autophase[56]) + current/initial + remaining/budget",
+  "train_benchmarks": [
+    "cbench-v1/qsort",
+    "cbench-v1/crc32",
+    "cbench-v1/adpcm",
+    "cbench-v1/bitcount"
+  ],
+  "validation_benchmarks": [
+    "cbench-v1/sha",
+    "cbench-v1/dijkstra"
+  ],
+  "best_checkpoint": "/Users/tanmayranaware/Desktop/CMPE 260/Project/CMPE-260-Project/experiments/ppo_pilot/seed_7/best_model.zip",
+  "final_checkpoint": "/Users/tanmayranaware/Desktop/CMPE 260/Project/CMPE-260-Project/experiments/ppo_pilot/seed_7/final_model.zip"
+}

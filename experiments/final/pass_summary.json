@@ -1,0 +1,37 @@
+{
+  "committed_actions": 1140,
+  "repeated_actions": 990,
+  "count_neutral_actions": 951,
+  "ranking": [
+    {
+      "action_name": "-instcombine",
+      "count": 409,
+      "share": 0.3587719298245614
+    },
+    {
+      "action_name": "-newgvn",
+      "count": 338,
+      "share": 0.2964912280701754
+    },
+    {
+      "action_name": "-early-cse-memssa",
+      "count": 207,
+      "share": 0.18157894736842106
+    },
+    {
+      "action_name": "-sroa",
+      "count": 77,
+      "share": 0.06754385964912281
+    },
+    {
+      "action_name": "-simplifycfg",
+      "count": 75,
+      "share": 0.06578947368421052
+    },
+    {
+      "action_name": "-mem2reg",
+      "count": 34,
+      "share": 0.02982456140350877
+    }
+  ]
+}

@@ -36,8 +36,7 @@ SPLIT_LABELS = {
 def _save(figure, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    figure.tight_layout()
-    figure.savefig(path, dpi=150)
+    figure.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(figure)
 
 
@@ -52,7 +51,7 @@ def plot_learning_curves(histories, path):
     axis.set_xlabel("Environment steps")
     axis.set_ylabel("Validation mean IR reduction (%)")
     axis.set_title("Validation learning curves")
-    axis.legend()
+    axis.legend(loc="lower right")
     _save(figure, path)
 
 
@@ -80,7 +79,7 @@ def plot_split_methods(split_rows, path):
     axis.set_xticklabels([SPLIT_LABELS.get(split, split) for split in splits])
     axis.set_ylabel("Mean IR instruction-count reduction (%)")
     axis.set_title("Equal-program mean reduction by split")
-    axis.legend(ncol=3)
+    axis.legend(loc="lower center", bbox_to_anchor=(0.5, 1.16), ncol=5, frameon=False)
     _save(figure, path)
 
 
@@ -114,7 +113,7 @@ def plot_programs(program_rows, path, split):
     axis.set_xticklabels([name.split("/")[-1] for name in benchmarks], rotation=30, ha="right")
     axis.set_ylabel("Mean IR reduction (%)")
     axis.set_title(f"{SPLIT_LABELS.get(split, split)} programs")
-    axis.legend(ncol=3)
+    axis.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False)
     _save(figure, path)
 
 
@@ -124,6 +123,10 @@ def plot_ppo_seeds(seed_rows, path):
     for row in seed_rows:
         if row["split"] not in splits:
             splits.append(row["split"])
+    preferred = ["train", "validation", "test", "cross_family_test"]
+    splits = [split for split in preferred if split in splits] + [
+        split for split in splits if split not in preferred
+    ]
     seeds = sorted({str(row["seed"]) for row in seed_rows})
     x = np.arange(len(splits))
     width = 0.2
@@ -142,35 +145,42 @@ def plot_ppo_seeds(seed_rows, path):
     axis.set_xticklabels([SPLIT_LABELS.get(split, split) for split in splits])
     axis.set_ylabel("Mean IR reduction (%)")
     axis.set_title("PPO training-seed variation")
-    axis.legend()
+    axis.legend(loc="lower center", bbox_to_anchor=(0.5, 1.12), ncol=3, frameon=False)
     _save(figure, path)
 
 
+def _equal_program_prefix(prefix_rows, split, method, budget):
+    by_program = {}
+    for row in prefix_rows:
+        if row["split"] != split or row["method"] != method:
+            continue
+        if int(row["prefix_budget"]) != budget or row["reduction_pct"] in ("", None):
+            continue
+        by_program.setdefault(row["benchmark"], []).append(float(row["reduction_pct"]))
+    program_means = [sum(values) / len(values) for values in by_program.values() if values]
+    if not program_means:
+        return np.nan
+    return sum(program_means) / len(program_means)
+
+
 def plot_prefixes(prefix_rows, path):
+    """Prefixes of the same 20-pass runs, averaged equally across test programs."""
     figure, axis = plt.subplots(figsize=(8, 4.5))
     methods = ["random", "sequential_greedy", "ppo"]
     budgets = [5, 10, 20]
-    grouped = {}
-    for row in prefix_rows:
-        if row["reduction_pct"] in ("", None):
-            continue
-        grouped.setdefault((row["method"], int(row["prefix_budget"])), []).append(
-            float(row["reduction_pct"])
-        )
     x = np.arange(len(budgets))
     width = 0.2
     for index, method in enumerate(methods):
-        values = []
-        for budget in budgets:
-            samples = grouped.get((method, budget), [])
-            values.append(sum(samples) / len(samples) if samples else 0)
+        values = [
+            _equal_program_prefix(prefix_rows, "test", method, budget) for budget in budgets
+        ]
         axis.bar(x + (index - 1) * width, values, width, label=METHOD_LABELS[method])
     axis.axhline(0, color="black", linewidth=0.8)
     axis.set_xticks(x)
     axis.set_xticklabels([f"{budget} passes" for budget in budgets])
-    axis.set_ylabel("Mean IR reduction across programs and seeds (%)")
-    axis.set_title("Prefixes of policies trained or searched for 20 passes")
-    axis.legend()
+    axis.set_ylabel("Equal-program mean IR reduction (%)")
+    axis.set_title("Within-cBench test prefixes of the 20-pass runs")
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, frameon=False)
     _save(figure, path)
 
 

@@ -1,0 +1,170 @@
+[
+  {
+    "split": "cross_family_test",
+    "method": "llvm_O3",
+    "attempted": 7,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "cross_family_test",
+    "method": "llvm_Oz",
+    "attempted": 7,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "cross_family_test",
+    "method": "original",
+    "attempted": 7,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "cross_family_test",
+    "method": "ppo",
+    "attempted": 21,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "cross_family_test",
+    "method": "random",
+    "attempted": 21,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "cross_family_test",
+    "method": "sequential_greedy",
+    "attempted": 7,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "test",
+    "method": "llvm_O3",
+    "attempted": 6,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "test",
+    "method": "llvm_Oz",
+    "attempted": 6,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "test",
+    "method": "original",
+    "attempted": 6,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "test",
+    "method": "ppo",
+    "attempted": 18,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "test",
+    "method": "random",
+    "attempted": 18,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "test",
+    "method": "sequential_greedy",
+    "attempted": 6,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "train",
+    "method": "llvm_O3",
+    "attempted": 4,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "train",
+    "method": "llvm_Oz",
+    "attempted": 4,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "train",
+    "method": "original",
+    "attempted": 4,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "train",
+    "method": "ppo",
+    "attempted": 12,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "train",
+    "method": "random",
+    "attempted": 12,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "train",
+    "method": "sequential_greedy",
+    "attempted": 4,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "validation",
+    "method": "llvm_O3",
+    "attempted": 2,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "validation",
+    "method": "llvm_Oz",
+    "attempted": 2,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "validation",
+    "method": "original",
+    "attempted": 2,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "validation",
+    "method": "ppo",
+    "attempted": 6,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "validation",
+    "method": "random",
+    "attempted": 6,
+    "failed": 0,
+    "failure_rate": 0.0
+  },
+  {
+    "split": "validation",
+    "method": "sequential_greedy",
+    "attempted": 2,
+    "failed": 0,
+    "failure_rate": 0.0
+  }
+]

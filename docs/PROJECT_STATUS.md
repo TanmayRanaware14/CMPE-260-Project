@@ -16,6 +16,10 @@ A separate directory, `Desktop/Projects/CMPE-260-Project`, contains summary CSVs
 
 The Check-In 4 PDF named in the task was not present in this workspace. No figure or sentence from it was used as a measurement.
 
+## Final run
+
+The IR instruction-count study has been executed from `configs/final.json`. Preflight tests passed, and every baseline and PPO episode in `experiments/final/failure_summary.json` completed. Three PPO seeds (7, 17, and 27) each requested 50,000 steps and recorded 50,176 actual steps. Their selected checkpoints are `experiments/final/ppo/seed_*/best_model.zip`. Held-out evaluation covers six unseen cBench programs and seven CHStone programs. Summaries, figures, and the report were generated from those files. Older PPO and greedy numbers from Check-In 4 and from the other project directory were not used.
+
 ## Environment note
 
 This Mac is Apple Silicon. CompilerGym 0.2.5 supplies an x86_64 macOS build, so the project environment is x86_64 Python 3.9 under Rosetta. The current Command Line Tools `libxcrun` is arm64-only. `src/environment.py` therefore installs a small linker wrapper around the bundled clang before creating an environment. That wrapper is what allows benchmark initialization to link. It does not change pass behavior or instruction-count definitions.

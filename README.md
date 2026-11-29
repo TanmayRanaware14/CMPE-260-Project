@@ -18,19 +18,24 @@ Can a PPO agent learn optimization-pass sequences that improve a compiler optimi
 
 ## Setup
 
-Create and activate a virtual environment:
+CompilerGym 0.2.5 publishes a macOS wheel for x86_64. On Apple Silicon, the tested environment is an x86_64 Python 3.9 install under Rosetta:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+CONDA_SUBDIR=osx-64 conda create -p .venv python=3.9 pip -y
+.venv/bin/python -m pip install "pip==24.0" "setuptools==65.5.1"
+.venv/bin/python -m pip install "numpy<2"
+.venv/bin/python -m pip install gym==0.21.0 --no-build-isolation
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-Test the environment:
+`gym==0.21.0` needs that older pip and setuptools. The remaining pins are in `requirements.txt`, and the versions imported for the final run are in `experiments/final/environment.json`.
+
+On this Mac, the current `libxcrun` is arm64-only, so an x86_64 process cannot probe the system compiler or link through CompilerGym's bundled clang. Importing `src.environment` installs a small linker wrapper under `~/.local/share/compiler_gym` and, when the `c++` probe fails, points `CXX` at `scripts/host_cxx.sh`. That wrapper is a host-link workaround. It is not part of the pass-ordering policy and it is not stored in the repository.
+
+Test the environment from the repository root:
 
 ```bash
-python scripts/smoke_test.py
+.venv/bin/python scripts/smoke_test.py
 ```
 
 ## Random baseline pilot
@@ -40,7 +45,7 @@ python scripts/smoke_test.py
 Run it from the repository root:
 
 ```bash
-python scripts/run_random_baseline.py --config configs/default.json --seeds 7 17 27 --output results/random_baseline.csv
+.venv/bin/python scripts/run_random_baseline.py --config configs/default.json --seeds 7 17 27 --output results/random_baseline.csv
 ```
 
 Those seeds and that output path are the defaults. Generated files under `results/` stay ignored. The same command with `--output docs/checkin2/random_baseline.csv` writes the check-in copy, which is tracked with the runner.
@@ -56,11 +61,28 @@ Important CSV fields:
 
 A negative `instruction_reduction_pct` means the sampled sequence increased the IR instruction count.
 
-## Workflow
+## Final IR instruction-count study
 
-1. Verify CompilerGym installation and benchmark access.
-2. Collect initial program observations.
-3. Implement and evaluate baseline methods.
-4. Train PPO.
-5. Evaluate on held-out programs.
-6. Analyze results and create plots.
+The frozen study is `configs/final.json` with the program list in `configs/benchmark_manifest.json`. Training uses `cbench-v1` qsort, crc32, adpcm, and bitcount. Validation uses sha and dijkstra. The within-cBench test set is blowfish, stringsearch, patricia, rijndael, susan, and gsm. The CHStone set is aes, dfadd, dfdiv, dfmul, dfsin, mips, and motion. Each episode commits at most 20 passes. The training reward remains `IrInstructionCountOz`. Reported percentages are raw instruction-count changes, not that reward.
+
+One command reruns the stages. A stage is skipped only when `experiments/final/run_manifest.json` records that stage as successful for the same configuration hash.
+
+```bash
+.venv/bin/python scripts/run_experiments.py --config configs/final.json
+```
+
+Individual stages:
+
+```bash
+.venv/bin/python tests/test_measurements.py
+.venv/bin/python scripts/evaluate_suite.py --config configs/final.json --methods references random sequential_greedy --tag baselines
+.venv/bin/python scripts/train_ppo.py --config configs/final.json --seed 7 --timesteps 5000 --output experiments/ppo_pilot/seed_7
+.venv/bin/python scripts/train_ppo.py --config configs/final.json --seed 7 --output experiments/final/ppo/seed_7
+.venv/bin/python scripts/evaluate_suite.py --config configs/final.json --methods ppo --tag ppo --ppo-root experiments/final/ppo
+.venv/bin/python scripts/analyze_results.py
+.venv/bin/python scripts/generate_report.py
+```
+
+`train_ppo.py` requests 50,000 environment steps unless `--timesteps` is set. Stable-Baselines3 finishes the current rollout, so the saved metadata records the actual step count. Checkpoints are chosen by mean raw instruction-count reduction on the validation programs. Evaluation loads `best_model.zip` from disk.
+
+The final measurements are in `experiments/final/`. Figures are in `reports/figures/`. The report is `reports/final_report.md`, with `final_report.docx`, `final_report.pdf`, and `reports/final_presentation.pptx`. Instruction-count reduction is not compiled-program runtime and it is not object-code size.
