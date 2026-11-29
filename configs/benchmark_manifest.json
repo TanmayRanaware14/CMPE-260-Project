@@ -1,0 +1,301 @@
+{
+  "selection_rule": "Programs were frozen from availability and independence before any PPO training. Performance was not used.",
+  "compiler_gym_version": "0.2.5",
+  "llvm_version": "10.0.0 x86_64-apple-darwin19.3.0",
+  "action_count": 124,
+  "datasets_present": [
+    "benchmark://cbench-v1",
+    "benchmark://anghabench-v1",
+    "benchmark://blas-v0",
+    "benchmark://chstone-v0",
+    "benchmark://clgen-v0",
+    "benchmark://github-v0",
+    "benchmark://jotaibench-v0",
+    "benchmark://linux-v0",
+    "benchmark://mibench-v1",
+    "benchmark://npb-v0",
+    "benchmark://opencv-v0",
+    "benchmark://poj104-v1",
+    "benchmark://tensorflow-v0",
+    "generator://csmith-v0",
+    "generator://llvm-stress-v0"
+  ],
+  "programs": [
+    {
+      "benchmark": "cbench-v1/qsort",
+      "split": "train",
+      "identity": "benchmark://cbench-v1/qsort",
+      "initial_ir_count": 638,
+      "ir_instruction_count_o0": 638,
+      "ir_instruction_count_o3": 1163,
+      "ir_instruction_count_oz": 315,
+      "oz_gap": 323,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "455fbbb764fb1e30dcc8f8778b1b7631fad850771861b3248a2c91457a72c359"
+    },
+    {
+      "benchmark": "cbench-v1/crc32",
+      "split": "train",
+      "identity": "benchmark://cbench-v1/crc32",
+      "initial_ir_count": 242,
+      "ir_instruction_count_o0": 242,
+      "ir_instruction_count_o3": 164,
+      "ir_instruction_count_oz": 114,
+      "oz_gap": 128,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "f481e32d0317e82f196f358c2b1511588ff51773db9a57154008f1da5b019a18"
+    },
+    {
+      "benchmark": "cbench-v1/adpcm",
+      "split": "train",
+      "identity": "benchmark://cbench-v1/adpcm",
+      "initial_ir_count": 567,
+      "ir_instruction_count_o0": 567,
+      "ir_instruction_count_o3": 222,
+      "ir_instruction_count_oz": 209,
+      "oz_gap": 358,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "3594c453770f7eef2b7b97cfcf5d67a812aeb9e08bfd3a656d85ae14468f85e5"
+    },
+    {
+      "benchmark": "cbench-v1/bitcount",
+      "split": "train",
+      "identity": "benchmark://cbench-v1/bitcount",
+      "initial_ir_count": 851,
+      "ir_instruction_count_o0": 851,
+      "ir_instruction_count_o3": 606,
+      "ir_instruction_count_oz": 404,
+      "oz_gap": 447,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "5a89cb7e47a202c0607bfc3393da14199942c3986e11e3b7cf5a65b9dc8ef30b"
+    },
+    {
+      "benchmark": "cbench-v1/sha",
+      "split": "validation",
+      "identity": "benchmark://cbench-v1/sha",
+      "initial_ir_count": 827,
+      "ir_instruction_count_o0": 827,
+      "ir_instruction_count_o3": 734,
+      "ir_instruction_count_oz": 500,
+      "oz_gap": 327,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "a9122e95cfec89ca01603be3210a0cc0af870ef7595a6437ba02d6b2b0f14183"
+    },
+    {
+      "benchmark": "cbench-v1/dijkstra",
+      "split": "validation",
+      "identity": "benchmark://cbench-v1/dijkstra",
+      "initial_ir_count": 450,
+      "ir_instruction_count_o0": 450,
+      "ir_instruction_count_o3": 366,
+      "ir_instruction_count_oz": 254,
+      "oz_gap": 196,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "ee3fc510e538cf7d4864c371485b9e295e2179ad470bf1def72804ef4bf468e2"
+    },
+    {
+      "benchmark": "cbench-v1/blowfish",
+      "split": "test",
+      "identity": "benchmark://cbench-v1/blowfish",
+      "initial_ir_count": 3892,
+      "ir_instruction_count_o0": 3892,
+      "ir_instruction_count_o3": 1972,
+      "ir_instruction_count_oz": 1930,
+      "oz_gap": 1962,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "7527cb26023a9548bafbf77bd50b3045e592b06bd5e26dca45516e6958e988d1"
+    },
+    {
+      "benchmark": "cbench-v1/stringsearch",
+      "split": "test",
+      "identity": "benchmark://cbench-v1/stringsearch",
+      "initial_ir_count": 1266,
+      "ir_instruction_count_o0": 1266,
+      "ir_instruction_count_o3": 699,
+      "ir_instruction_count_oz": 614,
+      "oz_gap": 652,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "2ae9d9f5aa932d17b60d8e1aa7e12be1194eaa7e8dc88f179b20bc490c8bd6fb"
+    },
+    {
+      "benchmark": "cbench-v1/patricia",
+      "split": "test",
+      "identity": "benchmark://cbench-v1/patricia",
+      "initial_ir_count": 1315,
+      "ir_instruction_count_o0": 1315,
+      "ir_instruction_count_o3": 566,
+      "ir_instruction_count_oz": 383,
+      "oz_gap": 932,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "ac8a4bc098b4b664eea76b1a2c617ce7836b29f0c7ed06058ee07826327129aa"
+    },
+    {
+      "benchmark": "cbench-v1/rijndael",
+      "split": "test",
+      "identity": "benchmark://cbench-v1/rijndael",
+      "initial_ir_count": 6081,
+      "ir_instruction_count_o0": 6081,
+      "ir_instruction_count_o3": 3640,
+      "ir_instruction_count_oz": 3522,
+      "oz_gap": 2559,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "3de59591ced250911b34d4bcdba1d2183341be3ed445c5d658f51bf36ab1bf29"
+    },
+    {
+      "benchmark": "cbench-v1/susan",
+      "split": "test",
+      "identity": "benchmark://cbench-v1/susan",
+      "initial_ir_count": 13343,
+      "ir_instruction_count_o0": 13343,
+      "ir_instruction_count_o3": 5838,
+      "ir_instruction_count_oz": 5474,
+      "oz_gap": 7869,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "f3654d1a0dd9285ee57681a94b160088473cf0aad35b359ee7f180f7e305d051"
+    },
+    {
+      "benchmark": "cbench-v1/gsm",
+      "split": "test",
+      "identity": "benchmark://cbench-v1/gsm",
+      "initial_ir_count": 15189,
+      "ir_instruction_count_o0": 15189,
+      "ir_instruction_count_o3": 9896,
+      "ir_instruction_count_oz": 6988,
+      "oz_gap": 8201,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "1ea4dd9080e551663570b47fe1430b84532a4cfec264d7d3fe0f57a007453a19"
+    },
+    {
+      "benchmark": "chstone-v0/aes",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/aes",
+      "initial_ir_count": 4048,
+      "ir_instruction_count_o0": 4048,
+      "ir_instruction_count_o3": 2328,
+      "ir_instruction_count_oz": 1987,
+      "oz_gap": 2061,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "54718708abf2057a35b095c91df14680d51559b93ec64ce80826a2322252aabe"
+    },
+    {
+      "benchmark": "chstone-v0/dfadd",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/dfadd",
+      "initial_ir_count": 991,
+      "ir_instruction_count_o0": 991,
+      "ir_instruction_count_o3": 551,
+      "ir_instruction_count_oz": 422,
+      "oz_gap": 569,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "459e079b15d4dd697b23b9c0f49f14870372f38b4c298b6b37b6589a0be747ce"
+    },
+    {
+      "benchmark": "chstone-v0/dfdiv",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/dfdiv",
+      "initial_ir_count": 1083,
+      "ir_instruction_count_o0": 1083,
+      "ir_instruction_count_o3": 478,
+      "ir_instruction_count_oz": 435,
+      "oz_gap": 648,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "4097c3f6389a16748f301587849b1976039ab7a01e55c009c29892b86e5fd1d4"
+    },
+    {
+      "benchmark": "chstone-v0/dfmul",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/dfmul",
+      "initial_ir_count": 859,
+      "ir_instruction_count_o0": 859,
+      "ir_instruction_count_o3": 374,
+      "ir_instruction_count_oz": 349,
+      "oz_gap": 510,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "243f44bb4bf9a74ae048d9a849c4e75b269535fb79edbafb01e04e37daf69c2f"
+    },
+    {
+      "benchmark": "chstone-v0/dfsin",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/dfsin",
+      "initial_ir_count": 2070,
+      "ir_instruction_count_o0": 2070,
+      "ir_instruction_count_o3": 1265,
+      "ir_instruction_count_oz": 904,
+      "oz_gap": 1166,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "f12b02468b9bcdecee160f74be5b7a4534c9a59e98c3b3aa884ae068d91254a8"
+    },
+    {
+      "benchmark": "chstone-v0/mips",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/mips",
+      "initial_ir_count": 636,
+      "ir_instruction_count_o0": 636,
+      "ir_instruction_count_o3": 384,
+      "ir_instruction_count_oz": 392,
+      "oz_gap": 244,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "d370385a07e1ce8d332a62f6c3fa2c4847ef1dd9c712132ebc7b243ac5640708"
+    },
+    {
+      "benchmark": "chstone-v0/motion",
+      "split": "cross_family_test",
+      "identity": "benchmark://chstone-v0/motion",
+      "initial_ir_count": 925,
+      "ir_instruction_count_o0": 925,
+      "ir_instruction_count_o3": 1513,
+      "ir_instruction_count_oz": 384,
+      "oz_gap": 541,
+      "oz_denominator_clamped": false,
+      "initial_matches_o0": true,
+      "ir_sha256": "eff513a29fe1e01a94600ece50fee30a1e93f6d7be8d9c094ffd7495ac0220a9"
+    }
+  ],
+  "exclusions": [
+    {
+      "benchmark": "chstone-v0/adpcm",
+      "reason": "Same program name as training benchmark cbench-v1/adpcm. A shared name is not an independent cross-family case."
+    },
+    {
+      "benchmark": "chstone-v0/sha",
+      "reason": "Same program name as validation benchmark cbench-v1/sha."
+    },
+    {
+      "benchmark": "chstone-v0/blowfish",
+      "reason": "Same program name as test benchmark cbench-v1/blowfish."
+    },
+    {
+      "benchmark": "chstone-v0/gsm",
+      "reason": "Same program name as the requested cBench test program gsm."
+    },
+    {
+      "benchmark": "cbench-v1/stringsearch2",
+      "reason": "Additional cBench variant of the selected test program stringsearch, so it is not an independent test program."
+    }
+  ],
+  "overlap_notes": [
+    "All 19 selected programs loaded and have distinct initial IR SHA-256 hashes.",
+    "Initial IrInstructionCount matched IrInstructionCountO0 for every selected program.",
+    "IrInstructionCountOz normalizes by max(O0 - Oz, 1). That gap was positive for every selected program, so the denominator was not clamped.",
+    "IR hash equality would show duplicate starting states. It does not prove that programs with different hashes are unrelated.",
+    "cbench-v1/qsort and chstone-v0/motion have higher IrInstructionCountO3 than their unoptimized IR. -O3 is a speed pipeline, not an instruction-count minimum."
+  ]
+}

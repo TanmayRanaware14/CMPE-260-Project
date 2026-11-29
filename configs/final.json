@@ -1,0 +1,63 @@
+{
+  "run_id": "final-ir-v1",
+  "environment_id": "llvm-v0",
+  "observation_space": "Autophase",
+  "observation": "log1p(Autophase[56]) + current/initial + remaining/budget",
+  "observation_size": 58,
+  "reward_space": "IrInstructionCountOz",
+  "episode_budget": 20,
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "splits": {
+    "train": [
+      "cbench-v1/qsort",
+      "cbench-v1/crc32",
+      "cbench-v1/adpcm",
+      "cbench-v1/bitcount"
+    ],
+    "validation": [
+      "cbench-v1/sha",
+      "cbench-v1/dijkstra"
+    ],
+    "test": [
+      "cbench-v1/blowfish",
+      "cbench-v1/stringsearch",
+      "cbench-v1/patricia",
+      "cbench-v1/rijndael",
+      "cbench-v1/susan",
+      "cbench-v1/gsm"
+    ],
+    "cross_family_test": [
+      "chstone-v0/aes",
+      "chstone-v0/dfadd",
+      "chstone-v0/dfdiv",
+      "chstone-v0/dfmul",
+      "chstone-v0/dfsin",
+      "chstone-v0/mips",
+      "chstone-v0/motion"
+    ]
+  },
+  "ppo": {
+    "policy": "MlpPolicy",
+    "net_arch": [
+      64,
+      64
+    ],
+    "learning_rate": 0.0003,
+    "n_steps": 256,
+    "batch_size": 64,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "device": "cpu",
+    "n_envs": 1,
+    "total_timesteps": 50000,
+    "pilot_timesteps": 5000,
+    "eval_interval": 2048,
+    "checkpoint_rule": "max mean raw instruction-count reduction on validation programs; ties keep the earlier checkpoint"
+  }
+}

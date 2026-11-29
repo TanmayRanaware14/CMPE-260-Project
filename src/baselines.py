@@ -2,29 +2,26 @@
 import numpy as np
 
 try:
-    from .environment import reset_compat, step_compat
+    from .environment import (
+        action_count,
+        ir_instruction_count,
+        reset_compat,
+        session_failure,
+        step_compat,
+    )
 except ImportError:
-    from environment import reset_compat, step_compat
+    from environment import (
+        action_count,
+        ir_instruction_count,
+        reset_compat,
+        session_failure,
+        step_compat,
+    )
 
 
 def _session_failure(info):
-    """Return a compiler-session failure message carried in step info.
-
-    CompilerGym ends an episode and sets info["error_details"] when a pass
-    causes an unrecoverable compiler or service failure. A normal early stop
-    has no such message.
-    """
-    if not isinstance(info, dict):
-        return None
-
-    details = info.get("error_details")
-    if not details:
-        return None
-
-    error_type = info.get("error_type")
-    if error_type:
-        return f"{error_type}: {details}"
-    return str(details)
+    """Return a compiler-session failure message carried in step info."""
+    return session_failure(info)
 
 
 def run_random_episode(env, max_steps=20, seed=0):
@@ -41,6 +38,7 @@ def run_random_episode(env, max_steps=20, seed=0):
     actions = []
     rewards = []
     error = None
+    counts = [ir_instruction_count(env)]
 
     for _ in range(max_steps):
         action = int(rng.integers(0, env.action_space.n))
@@ -51,7 +49,11 @@ def run_random_episode(env, max_steps=20, seed=0):
         total_reward += reward
 
         error = _session_failure(info)
-        if error or done:
+        if error:
+            break
+        counts.append(ir_instruction_count(env))
+
+        if done:
             break
 
     return {
@@ -59,6 +61,7 @@ def run_random_episode(env, max_steps=20, seed=0):
         "steps": len(actions),
         "actions": actions,
         "rewards": rewards,
+        "counts": counts,
         "error": error,
     }
 
@@ -93,4 +96,180 @@ def run_greedy_first_action(env, candidate_actions=8, seed=0):
         "action": best_action,
         "immediate_reward": float(best_reward),
         "candidate_actions": candidates.tolist(),
+    }
+
+
+def _close_quietly(env):
+    try:
+        env.close()
+    except Exception:
+        return
+
+
+def _candidate_from_fork(env, action):
+    """Apply one pass on a fork so the committed state stays unchanged."""
+    fork = env.fork()
+    try:
+        _observation, reward, done, info = step_compat(fork, action)
+        failure = _session_failure(info)
+        if failure:
+            return {
+                "failed": True,
+                "error": failure,
+                "count": None,
+                "reward": None,
+                "replays": 0,
+            }
+        return {
+            "failed": False,
+            "error": None,
+            "count": ir_instruction_count(fork),
+            "reward": float(reward),
+            "replays": 0,
+            "done": bool(done),
+        }
+    finally:
+        _close_quietly(fork)
+
+
+def _candidate_by_replay(trial_env, benchmark, prefix, action):
+    """Replay the committed prefix, then apply one candidate pass."""
+    reset_compat(trial_env, benchmark=benchmark)
+    replays = 0
+    for committed in prefix:
+        _observation, _reward, _done, info = step_compat(trial_env, committed)
+        replays += 1
+        failure = _session_failure(info)
+        if failure:
+            return {
+                "failed": True,
+                "error": f"prefix replay failed: {failure}",
+                "count": None,
+                "reward": None,
+                "replays": replays,
+            }
+    _observation, reward, done, info = step_compat(trial_env, action)
+    replays += 1
+    failure = _session_failure(info)
+    if failure:
+        return {
+            "failed": True,
+            "error": failure,
+            "count": None,
+            "reward": None,
+            "replays": replays,
+        }
+    return {
+        "failed": False,
+        "error": None,
+        "count": ir_instruction_count(trial_env),
+        "reward": float(reward),
+        "replays": replays,
+        "done": bool(done),
+    }
+
+
+def run_sequential_greedy(env, max_steps=20, trial_env=None):
+    """Commit the pass that most reduces the raw IR instruction count.
+
+    Every candidate is tried from the current committed state. Forks are
+    preferred. A failed candidate is discarded and does not replace the
+    committed program. Ties keep the lowest action index. Search stops when
+    no candidate strictly reduces the count or the pass budget is exhausted.
+    Repeated passes are allowed. The final unsuccessful sweep is included in
+    the trial count.
+    """
+    reset_compat(env)
+    benchmark = str(getattr(env, "benchmark", ""))
+    current = ir_instruction_count(env)
+    actions = []
+    counts = [current]
+    rewards = []
+    trials = 0
+    failed_trials = 0
+    commit_applications = 0
+    replay_applications = 0
+    search_mode = None
+    error = None
+
+    for _step in range(max_steps):
+        state_before = ir_instruction_count(env)
+        best_action = None
+        best_count = state_before
+
+        for action in range(action_count(env)):
+            try:
+                if search_mode == "replay":
+                    outcome = _candidate_by_replay(
+                        trial_env, benchmark, actions, action
+                    )
+                else:
+                    try:
+                        outcome = _candidate_from_fork(env, action)
+                        search_mode = "fork"
+                    except Exception as exc:
+                        if trial_env is None:
+                            raise RuntimeError(
+                                "Fork evaluation failed and no replay "
+                                f"environment was provided: {exc}"
+                            ) from exc
+                        search_mode = "replay"
+                        outcome = _candidate_by_replay(
+                            trial_env, benchmark, actions, action
+                        )
+            except Exception as exc:
+                trials += 1
+                failed_trials += 1
+                if search_mode == "replay":
+                    replay_applications += len(actions) + 1
+                error = f"{type(exc).__name__}: {exc}"
+                break
+
+            trials += 1
+            replay_applications += int(outcome.get("replays", 0))
+            if outcome["failed"]:
+                failed_trials += 1
+                continue
+            if outcome["count"] < best_count:
+                best_count = outcome["count"]
+                best_action = action
+
+        if error:
+            break
+        if ir_instruction_count(env) != state_before:
+            error = (
+                "Candidate evaluation changed the committed instruction count "
+                f"from {state_before} to {ir_instruction_count(env)}."
+            )
+            break
+        if best_action is None:
+            break
+
+        _observation, reward, done, info = step_compat(env, best_action)
+        commit_applications += 1
+        failure = _session_failure(info)
+        if failure:
+            error = failure
+            break
+        current = ir_instruction_count(env)
+        actions.append(int(best_action))
+        counts.append(current)
+        rewards.append(float(reward))
+        if done:
+            break
+
+    return {
+        "steps": len(actions),
+        "actions": actions,
+        "counts": counts,
+        "rewards": rewards,
+        "final_count": counts[-1],
+        "initial_count": counts[0],
+        "trials": trials,
+        "failed_trials": failed_trials,
+        "commit_applications": commit_applications,
+        "replay_applications": replay_applications,
+        "search_mode": search_mode,
+        "total_reward": float(sum(rewards)),
+        "error": error,
     }
