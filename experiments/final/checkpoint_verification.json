@@ -1,0 +1,68 @@
+{
+  "programs": [
+    "cbench-v1/sha",
+    "cbench-v1/dijkstra"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "comparisons": [
+    {
+      "benchmark": "cbench-v1/sha",
+      "seed": 7,
+      "checkpoint": "experiments/final/ppo/seed_7/best_model.zip",
+      "saved_final_ir_count": 389,
+      "reloaded_final_ir_count": 389,
+      "reward_definition": "IrInstructionCountOz",
+      "match": true
+    },
+    {
+      "benchmark": "cbench-v1/dijkstra",
+      "seed": 7,
+      "checkpoint": "experiments/final/ppo/seed_7/best_model.zip",
+      "saved_final_ir_count": 285,
+      "reloaded_final_ir_count": 285,
+      "reward_definition": "IrInstructionCountOz",
+      "match": true
+    },
+    {
+      "benchmark": "cbench-v1/sha",
+      "seed": 17,
+      "checkpoint": "experiments/final/ppo/seed_17/best_model.zip",
+      "saved_final_ir_count": 387,
+      "reloaded_final_ir_count": 387,
+      "reward_definition": "IrInstructionCountOz",
+      "match": true
+    },
+    {
+      "benchmark": "cbench-v1/dijkstra",
+      "seed": 17,
+      "checkpoint": "experiments/final/ppo/seed_17/best_model.zip",
+      "saved_final_ir_count": 285,
+      "reloaded_final_ir_count": 285,
+      "reward_definition": "IrInstructionCountOz",
+      "match": true
+    },
+    {
+      "benchmark": "cbench-v1/sha",
+      "seed": 27,
+      "checkpoint": "experiments/final/ppo/seed_27/best_model.zip",
+      "saved_final_ir_count": 410,
+      "reloaded_final_ir_count": 410,
+      "reward_definition": "IrInstructionCountOz",
+      "match": true
+    },
+    {
+      "benchmark": "cbench-v1/dijkstra",
+      "seed": 27,
+      "checkpoint": "experiments/final/ppo/seed_27/best_model.zip",
+      "saved_final_ir_count": 285,
+      "reloaded_final_ir_count": 285,
+      "reward_definition": "IrInstructionCountOz",
+      "match": true
+    }
+  ],
+  "passed": true
+}

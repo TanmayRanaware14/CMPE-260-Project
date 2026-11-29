@@ -1,5 +1,6 @@
 
 import os
+import platform
 import subprocess
 import sys
 from pathlib import Path
@@ -54,6 +55,20 @@ def _install_arm64_linker_wrapper():
     clang.chmod(0o755)
 
 
+def _rosetta_x86_64_on_darwin():
+    """True only for an x86_64 Python process on macOS.
+
+    Native arm64 Python and non-macOS platforms do not get the linker
+    wrapper. The wrapper exists so Rosetta can link CompilerGym's bundled
+    x86_64 clang when libxcrun is arm64-only.
+    """
+    return sys.platform == "darwin" and platform.machine().lower() in {
+        "x86_64",
+        "amd64",
+        "i386",
+    }
+
+
 def ensure_host_cxx():
     """Point CompilerGym at a usable system C++ compiler, when needed.
 
@@ -63,7 +78,7 @@ def ensure_host_cxx():
     repository wrapper avoids that failure without changing benchmark code.
     The same machine needs a linker wrapper around CompilerGym's bundled clang.
     """
-    if sys.platform == "darwin":
+    if _rosetta_x86_64_on_darwin():
         _install_arm64_linker_wrapper()
 
     if os.environ.get("CXX") or sys.platform != "darwin":

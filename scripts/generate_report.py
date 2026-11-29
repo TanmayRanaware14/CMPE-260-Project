@@ -450,7 +450,7 @@ def markdown(data):
     add("python scripts/run_experiments.py --config configs/final.json")
     add("```")
     add("")
-    add("Completed stages are reused when experiments/final/run_manifest.json matches the config hash. Individual stages:")
+    add("Completed stages are reused when the config hash, the computation-code and package provenance, and the required artifacts all match. `--force` reruns every stage. Individual stages:")
     add("")
     add("```bash")
     add("python scripts/discover_benchmarks.py results/discovery.json")
@@ -459,6 +459,7 @@ def markdown(data):
     add("python scripts/evaluate_suite.py --config configs/final.json --methods ppo --tag ppo --ppo-root experiments/final/ppo")
     add("python scripts/analyze_results.py")
     add("python scripts/generate_report.py")
+    add("python scripts/verify_checkpoints.py --config configs/final.json")
     add("```")
     add("")
     add("The historical Check-In 2 pilot remains at docs/checkin2/random_baseline.csv.")
@@ -632,7 +633,19 @@ def write_pptx(data, path):
 
 
 def main():
-    output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("experiments/final")
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Write the final report from experiments/final."
+    )
+    parser.add_argument(
+        "output",
+        nargs="?",
+        default="experiments/final",
+        help="Directory containing the summary tables.",
+    )
+    args = parser.parse_args()
+    output = Path(args.output)
     data = load(output)
     text = markdown(data)
     report_dir = ROOT / "reports"

@@ -184,7 +184,7 @@ python tests/test_measurements.py
 python scripts/run_experiments.py --config configs/final.json
 ```
 
-Completed stages are reused when experiments/final/run_manifest.json matches the config hash. Individual stages:
+Completed stages are reused when the config hash, the computation-code and package provenance, and the required artifacts all match. `--force` reruns every stage. Individual stages:
 
 ```bash
 python scripts/discover_benchmarks.py results/discovery.json
@@ -193,6 +193,7 @@ python scripts/train_ppo.py --config configs/final.json --seed 7 --output experi
 python scripts/evaluate_suite.py --config configs/final.json --methods ppo --tag ppo --ppo-root experiments/final/ppo
 python scripts/analyze_results.py
 python scripts/generate_report.py
+python scripts/verify_checkpoints.py --config configs/final.json
 ```
 
 The historical Check-In 2 pilot remains at docs/checkin2/random_baseline.csv.

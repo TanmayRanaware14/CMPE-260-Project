@@ -30,7 +30,7 @@ CONDA_SUBDIR=osx-64 conda create -p .venv python=3.9 pip -y
 
 `gym==0.21.0` needs that older pip and setuptools. The remaining pins are in `requirements.txt`, and the versions imported for the final run are in `experiments/final/environment.json`.
 
-On this Mac, the current `libxcrun` is arm64-only, so an x86_64 process cannot probe the system compiler or link through CompilerGym's bundled clang. Importing `src.environment` installs a small linker wrapper under `~/.local/share/compiler_gym` and, when the `c++` probe fails, points `CXX` at `scripts/host_cxx.sh`. That wrapper is a host-link workaround. It is not part of the pass-ordering policy and it is not stored in the repository.
+On this Mac, the current `libxcrun` is arm64-only, so an x86_64 process cannot probe the system compiler or link through CompilerGym's bundled clang. Importing `src.environment` installs a linker wrapper under `~/.local/share/compiler_gym` only when the process is macOS and `platform.machine()` is x86_64. Native arm64 Python and non-macOS platforms do not install it. When the `c++` probe fails, the same import points `CXX` at `scripts/host_cxx.sh`. The wrapper is a host-link workaround. It is not part of the pass-ordering policy and it is not stored in the repository.
 
 Test the environment from the repository root:
 
@@ -65,10 +65,12 @@ A negative `instruction_reduction_pct` means the sampled sequence increased the 
 
 The frozen study is `configs/final.json` with the program list in `configs/benchmark_manifest.json`. Training uses `cbench-v1` qsort, crc32, adpcm, and bitcount. Validation uses sha and dijkstra. The within-cBench test set is blowfish, stringsearch, patricia, rijndael, susan, and gsm. The CHStone set is aes, dfadd, dfdiv, dfmul, dfsin, mips, and motion. Each episode commits at most 20 passes. The training reward remains `IrInstructionCountOz`. Reported percentages are raw instruction-count changes, not that reward.
 
-One command reruns the stages. A stage is skipped only when `experiments/final/run_manifest.json` records that stage as successful for the same configuration hash.
+One command reruns the stages. A completed stage is reused only when three things match: the configuration hash, the computation provenance (hashes of the measurement code plus the Python and package versions), and the required output files. Checkpoints must be non-empty zip files, and PPO metadata must name `IrInstructionCountOz`. A stage recorded before provenance existed is stamped once when those files are intact. `--force` reruns every stage in place. `--fresh-output` writes a new directory and does not reuse the frozen run.
 
 ```bash
 .venv/bin/python scripts/run_experiments.py --config configs/final.json
+.venv/bin/python scripts/run_experiments.py --config configs/final.json --force
+.venv/bin/python scripts/run_experiments.py --config configs/final.json --fresh-output experiments/rerun
 ```
 
 Individual stages:
@@ -81,7 +83,10 @@ Individual stages:
 .venv/bin/python scripts/evaluate_suite.py --config configs/final.json --methods ppo --tag ppo --ppo-root experiments/final/ppo
 .venv/bin/python scripts/analyze_results.py
 .venv/bin/python scripts/generate_report.py
+.venv/bin/python scripts/verify_checkpoints.py --config configs/final.json
 ```
+
+`scripts/run_baselines.py` and `scripts/evaluate_ppo.py` are deprecated. Running either one prints the canonical command and does not start another study. The measured reward remains `IrInstructionCountOz`.
 
 `train_ppo.py` requests 50,000 environment steps unless `--timesteps` is set. Stable-Baselines3 finishes the current rollout, so the saved metadata records the actual step count. Checkpoints are chosen by mean raw instruction-count reduction on the validation programs. Evaluation loads `best_model.zip` from disk.
 

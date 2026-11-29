@@ -3,39 +3,55 @@
   "stages": {
     "preflight": {
       "status": "ok",
-      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41"
+      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "provenance_note": "existing artifacts accepted"
     },
     "baselines": {
       "status": "ok",
-      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41"
+      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "provenance_note": "existing artifacts accepted"
     },
     "ppo_pilot": {
       "status": "ok",
       "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
-      "actual_timesteps": 5120
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "actual_timesteps": 5120,
+      "provenance_note": "existing artifacts accepted"
     },
     "ppo_seed_7": {
       "status": "ok",
       "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
-      "actual_timesteps": 50176
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "actual_timesteps": 50176,
+      "provenance_note": "existing artifacts accepted"
     },
     "ppo_seed_17": {
       "status": "ok",
       "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
-      "actual_timesteps": 50176
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "actual_timesteps": 50176,
+      "provenance_note": "existing artifacts accepted"
     },
     "ppo_seed_27": {
       "status": "ok",
       "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
-      "actual_timesteps": 50176
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "actual_timesteps": 50176,
+      "provenance_note": "existing artifacts accepted"
     },
     "ppo_evaluation": {
       "status": "ok",
-      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41"
+      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "provenance_note": "existing artifacts accepted"
     },
     "analysis": {
       "status": "ok",
-      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41"
+      "config_hash": "888c72a733a90545d986d2f7a84741c6bfa7869a84c9f56710fa49c57f66ab41",
+      "computation_hash": "c76efd9231597fa2ababdc1698a7c3403883ea89a1014e5a1865d6d506aeb113",
+      "provenance_note": "existing artifacts accepted"
     }
   }
 }
