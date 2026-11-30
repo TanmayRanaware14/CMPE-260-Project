@@ -10,6 +10,7 @@ results/*
 !results/.gitkeep
 figures/*
 !figures/.gitkeep
+demonstrations/
 logs/
 tensorboard/
 *.bc

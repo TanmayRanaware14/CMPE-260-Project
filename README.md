@@ -84,7 +84,21 @@ Individual stages:
 .venv/bin/python scripts/analyze_results.py
 .venv/bin/python scripts/generate_report.py
 .venv/bin/python scripts/verify_checkpoints.py --config configs/final.json
+.venv/bin/python -m unittest discover -s tests -p "test_*.py"
 ```
+
+## Presentation demonstration
+
+These commands load a saved checkpoint and apply it in a new compiler session. They do not train and they do not rewrite `experiments/final`.
+
+```bash
+.venv/bin/python scripts/demo_project.py --config configs/final.json --check
+.venv/bin/python scripts/demo_project.py --config configs/final.json --benchmark blowfish --seed 7
+.venv/bin/python scripts/demo_project.py --config configs/final.json --benchmark dfadd --seed 7
+.venv/bin/python scripts/demo_project.py --config configs/final.json --benchmark blowfish --seed 7 --include-greedy
+```
+
+`--check` runs `tests/test_measurements.py` and `tests/test_cache_checks.py` through unittest, then `scripts/verify_checkpoints.py`. A live rollout prints every committed pass. Fresh counts are labeled separately from the saved experiment row. Traces and `before.ll` / `after.ll` go under `demonstrations/`. `--include-greedy` runs the full sequential search on that one program.
 
 `scripts/run_baselines.py` and `scripts/evaluate_ppo.py` are deprecated. Running either one prints the canonical command and does not start another study. The measured reward remains `IrInstructionCountOz`.
 
